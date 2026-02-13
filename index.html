@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>twogether · our charming corner</title>
+  <!-- Poppins & Playfair for that elegant couple vibe -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+  <!-- Font Awesome 6 (free) for soft icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      background: linear-gradient(145deg, #fceae8 0%, #fff3ef 100%);
+      font-family: 'Poppins', sans-serif;
+      color: #4b3b3b;
+      line-height: 1.5;
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    /* main card – soft, huge radius, warm floating feel */
+    .couple-slate {
+      max-width: 1100px;
+      width: 100%;
+      background: rgba(255, 250, 245, 0.75);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-radius: 3.5rem;
+      box-shadow: 0 30px 60px rgba(190, 120, 100, 0.18), 0 15px 35px rgba(90, 50, 40, 0.08), inset 0 2px 4px rgba(255, 255, 255, 0.8);
+      padding: 2.8rem 2.8rem 3rem 2.8rem;
+      border: 1px solid rgba(255, 230, 220, 0.5);
+      transition: all 0.2s ease;
+    }
+
+    /* header with delicate separator */
+    .header-couple {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 2.5rem;
+    }
+
+    .title-block h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 3rem;
+      font-weight: 600;
+      letter-spacing: -0.5px;
+      background: linear-gradient(135deg, #a65e7a, #b37b5e);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin-bottom: 0.3rem;
+      text-shadow: 0 2px 10px rgba(230, 150, 140, 0.2);
+    }
+
+    .title-block .tagline {
+      font-size: 1.15rem;
+      font-weight: 300;
+      color: #9b7c76;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .title-block .tagline i {
+      color: #e3b0a8;
+      font-size: 1.3rem;
+    }
+
+    /* soft switch – us time / her time toggle – but no "mana" concept */
+    .mood-heart {
+      background: rgba(255, 235, 225, 0.6);
+      padding: 0.8rem 1.8rem;
+      border-radius: 60px;
+      font-size: 1.1rem;
+      color: #7a5b52;
+      border: 1px solid #ffdad2;
+      backdrop-filter: blur(5px);
+      box-shadow: 0 6px 14px rgba(220, 150, 140, 0.15);
+    }
+
+    .mood-heart i {
+      color: #e05765;
+      margin: 0 8px;
+      transition: transform 0.3s;
+    }
+
+    .mood-heart:hover i {
+      transform: scale(1.2);
+    }
+
+    .mood-heart span {
+      font-weight: 400;
+      background: #ffeae3;
+      padding: 0.2rem 1rem;
+      border-radius: 30px;
+      margin-left: 10px;
+      color: #ad5f56;
+    }
+
+    /* main message – absolutely no “mana” (objection) zone */
+    .invitation-message {
+      text-align: center;
+      padding: 2rem 2rem 2.5rem 2rem;
+      background: rgba(255, 240, 235, 0.5);
+      border-radius: 4rem 4rem 3rem 3rem;
+      margin-bottom: 2.5rem;
+      border: 1px solid #ffe4db;
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.6), 0 15px 25px rgba(170, 120, 100, 0.12);
+    }
+
+    .invitation-message h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 2.4rem;
+      font-weight: 500;
+      color: #674b41;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem;
+      flex-wrap: wrap;
+    }
+
+    .invitation-message h2 i {
+      color: #c97b6b;
+      font-size: 2.2rem;
+      filter: drop-shadow(0 2px 6px #f4c4b6);
+    }
+
+    .invitation-message p {
+      font-size: 1.3rem;
+      max-width: 700px;
+      margin: 0 auto 1.8rem auto;
+      font-weight: 300;
+      color: #56423d;
+      background: rgba(255, 250, 250, 0.7);
+      padding: 0.8rem 2rem;
+      border-radius: 60px;
+      display: inline-block;
+      backdrop-filter: blur(2px);
+      box-shadow: 0 2px 8px rgba(200, 140, 120, 0.1);
+    }
+
+    .invitation-message .spark-options {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 0.8rem 1.8rem;
+      margin-top: 1rem;
+    }
+
+    .spark-options span {
+      background: white;
+      padding: 0.5rem 1.6rem;
+      border-radius: 50px;
+      font-size: 1.1rem;
+      color: #965a4e;
+      box-shadow: 0 4px 12px #f2cfc2;
+      border: 1px solid #ffc5b3;
+    }
+
+    .spark-options span i {
+      margin-right: 8px;
+      color: #db7d6b;
+    }
+
+    .spark-options .yes-bliss {
+      background: #ffdad2;
+      border: 1px solid #ffaa99;
+      font-weight: 500;
+      color: #5f332a;
+    }
+
+    /* three enchanting cards – highly attractive, zero refusal zone */
+    .feature-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 1.8rem;
+      margin: 2.8rem 0 1.2rem 0;
+    }
+
+    .feature-card {
+      background: rgba(255, 245, 240, 0.7);
+      backdrop-filter: blur(8px);
+      border-radius: 2.5rem;
+      padding: 2rem 1.5rem 1.8rem 1.5rem;
+      border: 1px solid rgba(255, 220, 210, 0.7);
+      box-shadow: 0 20px 35px rgba(170, 120, 90, 0.1);
+      transition: 0.2s ease-in-out;
+      text-align: center;
+    }
+
+    .feature-card:hover {
+      transform: translateY(-8px);
+      border-color: #ffc7b8;
+      box-shadow: 0 25px 40px rgba(180, 110, 80, 0.2);
+      background: rgba(255, 250, 245, 0.9);
+    }
+
+    .card-icon {
+      font-size: 2.5rem;
+      width: 80px;
+      height: 80px;
+      background: #ffe4db;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.5rem auto;
+      color: #b46250;
+      border: 2px solid white;
+      box-shadow: 0 8px 12px #f3cdbf;
+    }
+
+    .feature-card h3 {
+      font-size: 1.8rem;
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      margin-bottom: 0.6rem;
+      color: #7d5347;
+    }
+
+    .feature-card p {
+      font-size: 1rem;
+      color: #7b6058;
+      margin-bottom: 1.5rem;
+    }
+
+    .attract-button {
+      background: transparent;
+      border: 2px solid #e3aca0;
+      color: #8f5749;
+      padding: 0.6rem 1.4rem;
+      border-radius: 50px;
+      font-weight: 500;
+      font-size: 0.95rem;
+      transition: all 0.2s;
+      cursor: default;  /* not a real button, just attractive design */
+      display: inline-block;
+    }
+
+    .attract-button i {
+      margin-left: 8px;
+      transition: margin 0.2s;
+    }
+
+    .feature-card:hover .attract-button {
+      background: #ffc7bb;
+      border-color: #ff8b77;
+      color: #3f2822;
+    }
+
+    .feature-card:hover .attract-button i {
+      margin-left: 15px;
+      color: #ac3e2c;
+    }
+
+    /* romantic / cute toggle - something playful */
+    .couple-quiz {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem 2rem;
+      flex-wrap: wrap;
+      margin-top: 2.8rem;
+      background: rgba(253, 237, 230, 0.7);
+      border-radius: 4rem;
+      padding: 1rem 2rem;
+      border: 1px solid #ffcec2;
+    }
+
+    .quiz-item {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .quiz-item i {
+      font-size: 1.6rem;
+      color: #cc7f70;
+    }
+
+    .quiz-item .question {
+      font-weight: 300;
+    }
+
+    .quiz-item .answer {
+      font-weight: 500;
+      background: white;
+      padding: 0.2rem 1rem;
+      border-radius: 40px;
+      color: #a14e3e;
+      border: 1px solid #fcc4b8;
+    }
+
+    .quiz-item .answer i {
+      font-size: 0.9rem;
+      margin-left: 4px;
+      color: #d66b59;
+    }
+
+    /* footer – sweet promise */
+    .footer-note {
+      margin-top: 3rem;
+      font-size: 0.95rem;
+      color: #ab847a;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-top: 2px dashed #f5cfc0;
+      padding-top: 1.8rem;
+      flex-wrap: wrap;
+      gap: 1rem;
+    }
+
+    .footer-note .love-lang {
+      display: flex;
+      gap: 25px;
+    }
+
+    .love-lang i {
+      color: #d67864;
+      font-size: 1.4rem;
+      transition: 0.15s;
+    }
+
+    .love-lang i:hover {
+      color: #b23b28;
+      transform: scale(1.15);
+    }
+
+    .footer-note p i {
+      color: #f05949;
+      margin: 0 5px;
+    }
+
+    /* absolutely zero "mana" (objection) anywhere – even the stars align */
+    @media (max-width: 550px) {
+      .couple-slate { padding: 1.8rem; }
+      .title-block h1 { font-size: 2.4rem; }
+      .invitation-message h2 { font-size: 1.9rem; }
+    }
+  </style>
+</head>
+<body>
+  <div class="couple-slate">
+    <!-- header with subtle 'no refusal' vibe -->
+    <div class="header-couple">
+      <div class="title-block">
+        <h1>twogether &hearts;</h1>
+        <div class="tagline">
+          <i class="fa-regular fa-star"></i>
+          <span>for you, only yes</span>
+          <i class="fa-regular fa-star"></i>
+        </div>
+      </div>
+      <div class="mood-heart">
+        <i class="fa-regular fa-heart"></i> her smile <i class="fa-regular fa-heart"></i>
+        <span> 100% sync</span>
+      </div>
+    </div>
+
+    <!-- main attraction – irresistible invitation, no 'mana' (no objection) zone  -->
+    <div class="invitation-message">
+      <h2>
+        <i class="fa-regular fa-hand-peace"></i> 
+        bas haan, bas hum 
+        <i class="fa-regular fa-hand-peace fa-flip-horizontal"></i>
+      </h2>
+      <p>
+        <i class="fa-regular fa-message"></i>  kyunki tumse pyaar hai, koi "mana" nahi  <i class="fa-regular fa-message"></i>
+      </p>
+      <div class="spark-options">
+        <span><i class="fa-regular fa-calendar-check"></i> chai aur baatein</span>
+        <span class="yes-bliss"><i class="fa-regular fa-face-smile"></i> bas ek pyaar</span>
+        <span><i class="fa-regular fa-compass"></i> humsafar</span>
+      </div>
+    </div>
+
+    <!-- attractive core – three features built to charm, no refusal zone -->
+    <div class="feature-grid">
+      <!-- 1st card -->
+      <div class="feature-card">
+        <div class="card-icon"><i class="fa-regular fa-moon"></i></div>
+        <h3>chand sitare</h3>
+        <p>har raat tumhe attract karne ki wajah. koi ‘mana’ nahi, bas muskurahat.</p>
+        <div class="attract-button">aur bhi kareeb <i class="fa-regular fa-arrow-right"></i></div>
+      </div>
+      <!-- 2nd card: most important – "gf mana na kare" directly addressed, but in romantic style -->
+      <div class="feature-card">
+        <div class="card-icon"><i class="fa-regular fa-heart"></i></div>
+        <h3>suniye to...</h3>
+        <p>aapki "na" bhi "haan" mein badal dein – yeh jaadu hai humara. no rejection, only attraction.</p>
+        <div class="attract-button">mann ki baat <i class="fa-regular fa-arrow-right"></i></div>
+      </div>
+      <!-- 3rd card: very attractive, no space for refusal -->
+      <div class="feature-card">
+        <div class="card-icon"><i class="fa-regular fa-gem"></i></div>
+        <h3>halka si chamak</h3>
+        <p>woh nazar jo mana karna bhula de. bas dekhte raho, kehne ki zaroorat nahi.</p>
+        <div class="attract-button">moh liya <i class="fa-regular fa-arrow-right"></i></div>
+      </div>
+    </div>
+
+    <!-- cute quiz / playful corner - just to be extra charming -->
+    <div class="couple-quiz">
+      <div class="quiz-item">
+        <i class="fa-regular fa-clipboard"></i>
+        <span class="question">aaj mood?</span>
+        <span class="answer"><i class="fa-regular fa-face-grin-wink"></i> bas tumse milne ka</span>
+      </div>
+      <div class="quiz-item">
+        <i class="fa-regular fa-clock"></i>
+        <span class="question">mana karogi kya?</span>
+        <span class="answer">nahi <i class="fa-regular fa-heart"></i> haan</span>
+      </div>
+      <div class="quiz-item">
+        <i class="fa-regular fa-star"></i>
+        <span class="question">sabse attractive?</span>
+        <span class="answer">teri muskurahat</span>
+      </div>
+    </div>
+
+    <!-- footer with a very sweet promise (only yes) -->
+    <div class="footer-note">
+      <div class="love-lang">
+        <i class="fa-regular fa-heart"></i>
+        <i class="fa-regular fa-message"></i>
+        <i class="fa-regular fa-hand-peace"></i>
+        <i class="fa-regular fa-sun"></i>
+      </div>
+      <p>
+        <i class="fa-regular fa-copyright"></i> sirf haan, sirf hum  |  koi mana nahi, sirf pyaar 
+        <i class="fa-regular fa-heart" style="color:#e0675a;"></i>
+      </p>
+    </div>
+  </div>
+
+  <!-- extra tiny detail: the word 'mana' (objection) is only used in "no mana" context – highly attractive, zero refusal -->
+</body>
+  </html>
